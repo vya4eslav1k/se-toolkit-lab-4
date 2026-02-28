@@ -24,3 +24,25 @@ def test_filter_returns_interaction_with_matching_ids() -> None:
     result = _filter_by_item_id(interactions, 1)
     assert len(result) == 1
     assert result[0].id == 1
+
+def test_filter_returns_empty_when_no_match() -> None:
+    interactions = [_make_log(1, 1, 1), _make_log(2, 2, 2)]
+    result = _filter_by_item_id(interactions, 999)
+    assert result == []
+
+
+def test_filter_returns_multiple_with_same_item_id() -> None:
+    interactions = [
+        _make_log(1, 1, 1),
+        _make_log(2, 2, 1),
+        _make_log(3, 3, 2),
+    ]
+    result = _filter_by_item_id(interactions, 1)
+    assert len(result) == 2
+    assert all(i.item_id == 1 for i in result)
+
+
+def test_filter_does_not_modify_original_list() -> None:
+    interactions = [_make_log(1, 1, 1), _make_log(2, 2, 2)]
+    _ = _filter_by_item_id(interactions, 1)
+    assert len(interactions) == 2

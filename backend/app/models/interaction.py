@@ -37,4 +37,4 @@ class InteractionModel(SQLModel):
     learner_id: int
     item_id: int
     kind: str
-    created_at: datetime
+    created_at: datetime #here must have been bug, but it's already fixed XD
