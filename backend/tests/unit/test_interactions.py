@@ -46,3 +46,14 @@ def test_filter_does_not_modify_original_list() -> None:
     interactions = [_make_log(1, 1, 1), _make_log(2, 2, 2)]
     _ = _filter_by_item_id(interactions, 1)
     assert len(interactions) == 2
+
+def test_filter_excludes_interaction_with_different_learner_id() -> None:
+    interactions = [
+        _make_log(1, 1, 1),
+        _make_log(2, 2, 1),
+    ]
+
+    result = _filter_by_item_id(interactions, 1)
+
+    assert len(result) == 2
+    assert {i.learner_id for i in result} == {1, 2}
